@@ -35,8 +35,6 @@ var (
 		"bin/llvm-objcopy",
 		"bin/llvm-strip",
 		"bin/llvm-symbolizer",
-		"lib/libc++.so",
-		"lib/x86_64-unknown-linux-gnu/libc++.so",
 	}
 )
 
@@ -63,8 +61,8 @@ func init() {
 		libClangRtPrebuiltLibraryStaticFactory)
 	android.RegisterModuleType("libclang_rt_prebuilt_object",
 		libClangRtPrebuiltObjectFactory)
-	android.RegisterModuleType("llvm_darwin_filegroup",
-		llvmDarwinFileGroupFactory)
+	android.RegisterModuleType("llvm_host_arch_filegroup",
+		llvmHostArchFileGroupFactory)
 	android.RegisterModuleType("clang_builtin_headers",
 		clangBuiltinHeadersFactory)
 	android.RegisterModuleType("llvm_tools_filegroup",
@@ -78,11 +76,22 @@ func getClangPrebuiltDir(ctx android.LoadHookContext) string {
 	)
 }
 
+func getDirectoryInClangShortVersionLibDir(ctx android.LoadHookContext, dir string) string {
+	libDir := path.Join(getClangPrebuiltDir(ctx), "lib", "clang", "*", dir)
+
+	// Verify that exactly one directory exists
+	globbedDirs := android.Glob(ctx, path.Join(ctx.ModuleDir(), libDir), nil)
+	if len(globbedDirs) == 0 {
+		ctx.ModuleErrorf("failed to find directory in %s", path.Join(ctx.ModuleDir(), libDir))
+	} else if len(globbedDirs) > 1 {
+		ctx.ModuleErrorf("found multiple directories in %s, expected one: %q", path.Join(ctx.ModuleDir(), libDir), globbedDirs.Strings())
+	}
+
+	return libDir
+}
+
 func getClangResourceDir(ctx android.LoadHookContext) string {
-	clangDir := getClangPrebuiltDir(ctx)
-	releaseVersion := ctx.Config().GetenvWithDefault("LLVM_RELEASE_VERSION",
-		config.ClangShortVersion(ctx))
-	return path.Join(clangDir, "lib", "clang", releaseVersion, "lib", "linux")
+	return getDirectoryInClangShortVersionLibDir(ctx, "lib/linux")
 }
 
 func getSymbolFilePath(ctx android.LoadHookContext, arch string) string {
@@ -126,6 +135,12 @@ func hostLibcxxHeaderDirs(ctx android.LoadHookContext, triple string) []string {
 func hasDarwinClangPrebuilt(ctx android.LoadHookContext) bool {
 	return android.ExistentPathForSource(
 		ctx, "prebuilts/clang/host/darwin-x86", getClangPrebuiltDir(ctx),
+		"bin/clang").Valid()
+}
+
+func hasLinuxArm64ClangPrebuilt(ctx android.LoadHookContext) bool {
+	return android.ExistentPathForSource(
+		ctx, "prebuilts/clang/host/linux-arm64", getClangPrebuiltDir(ctx),
 		"bin/clang").Valid()
 }
 
@@ -253,6 +268,9 @@ func llvmPrebuiltLibraryShared(ctx android.LoadHookContext) {
 	} else if moduleName == "libclang-cpp_host" {
 		p.Export_include_dirs = []string{path.Join(clangDir, "include")}
 		p.Target.Glibc_x86_64.Srcs = []string{path.Join(clangDir, "lib", "libclang-cpp.so")}
+		if hasLinuxArm64ClangPrebuilt(ctx) {
+			p.Target.Linux_musl_arm64.Srcs = []string{":libclang-cpp_host_linux_arm64"}
+		}
 		if hasDarwinClangPrebuilt(ctx) {
 			p.Target.Darwin.Srcs = []string{":libclang-cpp_host_darwin"}
 		}
@@ -374,10 +392,6 @@ func llvmPrebuiltBuildTool(ctx android.LoadHookContext) {
 	clangDir := getClangPrebuiltDir(ctx)
 	name := strings.TrimPrefix(ctx.ModuleName(), "prebuilt_")
 	src := path.Join(clangDir, "bin", name)
-	deps := []string{
-		path.Join(clangDir, "lib", "libc++.so"),
-		path.Join(clangDir, "lib", "x86_64-unknown-linux-gnu", "libc++.so"),
-	}
 
 	type props struct {
 		Enabled *bool
@@ -385,7 +399,6 @@ func llvmPrebuiltBuildTool(ctx android.LoadHookContext) {
 			Linux struct {
 				Enabled *bool
 				Src     *string
-				Deps    []string
 			}
 		}
 	}
@@ -393,7 +406,6 @@ func llvmPrebuiltBuildTool(ctx android.LoadHookContext) {
 	p.Enabled = proptools.BoolPtr(false)
 	p.Target.Linux.Enabled = proptools.BoolPtr(true)
 	p.Target.Linux.Src = &src
-	p.Target.Linux.Deps = deps
 	ctx.AppendProperties(p)
 }
 
@@ -462,10 +474,10 @@ func libClangRtPrebuiltLibraryShared(ctx android.LoadHookContext, libProps *preb
 	p.Target.Linux_bionic_arm64.Stem = proptools.StringPtr(name + "-aarch64-android" + suffix)
 	p.Target.Linux_bionic_x86_64.Srcs = []string{path.Join(libDir, name+"-x86_64-android"+suffix+".so")}
 	p.Target.Linux_bionic_x86_64.Stem = proptools.StringPtr(name + "-x86_64-android" + suffix)
-	p.Target.Glibc_x86.Srcs = []string{path.Join(libDir, name+"-i386"+suffix+".so")}
-	p.Target.Glibc_x86.Stem = proptools.StringPtr(name + "-i386" + suffix)
-	p.Target.Glibc_x86_64.Srcs = []string{path.Join(libDir, name+"-x86_64"+suffix+".so")}
-	p.Target.Glibc_x86_64.Stem = proptools.StringPtr(name + "-x86_64" + suffix)
+	p.Target.Glibc_x86.Srcs = []string{path.Join(libDir, "../i386-unknown-linux-gnu", name+suffix+".so")}
+	p.Target.Glibc_x86.Stem = proptools.StringPtr(name + suffix)
+	p.Target.Glibc_x86_64.Srcs = []string{path.Join(libDir, "../x86_64-unknown-linux-gnu", name+suffix+".so")}
+	p.Target.Glibc_x86_64.Stem = proptools.StringPtr(name + suffix)
 	p.Target.Linux_musl_x86.Srcs = []string{path.Join(libDir, "i686-unknown-linux-musl/lib/linux", name+"-i386"+suffix+".so")}
 	p.Target.Linux_musl_x86.Stem = proptools.StringPtr(name + "-i386" + suffix)
 	p.Target.Linux_musl_x86_64.Srcs = []string{path.Join(libDir, "x86_64-unknown-linux-musl/lib/linux", name+"-x86_64"+suffix+".so")}
@@ -530,8 +542,8 @@ func libClangRtPrebuiltLibraryStatic(ctx android.LoadHookContext, libProps *preb
 	p.Target.Android_x86_64.Srcs = []string{path.Join(libDir, name+"-x86_64-android"+suffix+".a")}
 	p.Target.Linux_bionic_arm64.Srcs = []string{path.Join(libDir, name+"-aarch64-android"+suffix+".a")}
 	p.Target.Linux_bionic_x86_64.Srcs = []string{path.Join(libDir, name+"-x86_64-android"+suffix+".a")}
-	p.Target.Glibc_x86.Srcs = []string{path.Join(libDir, name+"-i386"+suffix+".a")}
-	p.Target.Glibc_x86_64.Srcs = []string{path.Join(libDir, name+"-x86_64"+suffix+".a")}
+	p.Target.Glibc_x86.Srcs = []string{path.Join(libDir, "../i386-unknown-linux-gnu", name+suffix+".a")}
+	p.Target.Glibc_x86_64.Srcs = []string{path.Join(libDir, "../x86_64-unknown-linux-gnu", name+suffix+".a")}
 	p.Target.Linux_musl_x86.Srcs = []string{path.Join(libDir, "i686-unknown-linux-musl/lib/linux", name+"-i386"+suffix+".a")}
 	p.Target.Linux_musl_x86_64.Srcs = []string{path.Join(libDir, "x86_64-unknown-linux-musl/lib/linux", name+"-x86_64"+suffix+".a")}
 	p.Target.Linux_musl_arm.Srcs = []string{path.Join(libDir, "arm-unknown-linux-musleabihf/lib/linux", name+"-armhf"+suffix+".a")}
@@ -567,8 +579,8 @@ func libClangRtPrebuiltObject(ctx android.LoadHookContext) {
 	name := strings.TrimPrefix(ctx.ModuleName(), "prebuilt_")
 
 	p := &props{}
-	p.Arch.X86.Srcs = []string{path.Join(libDir, name+"-i386.o")}
-	p.Arch.X86_64.Srcs = []string{path.Join(libDir, name+"-x86_64.o")}
+	p.Arch.X86.Srcs = []string{path.Join(libDir, "../i386-unknown-linux-gnu", name+".o")}
+	p.Arch.X86_64.Srcs = []string{path.Join(libDir, "../x86_64-unknown-linux-gnu", name+".o")}
 	p.Arch.Arm.Srcs = []string{path.Join(libDir, "arm-unknown-linux-musleabihf/lib/linux", name+"-armhf.o")}
 	p.Arch.Arm64.Srcs = []string{path.Join(libDir, "aarch64-unknown-linux-musl/lib/linux", name+"-aarch64.o")}
 	p.System_shared_libs = []string{}
@@ -576,30 +588,14 @@ func libClangRtPrebuiltObject(ctx android.LoadHookContext) {
 	ctx.AppendProperties(p)
 }
 
-func llvmDarwinFileGroup(ctx android.LoadHookContext) {
+func llvmHostArchFileGroupHook(ctx android.LoadHookContext, fileGroupProps *llvmHostArchFileGroupProperties) {
 	clangDir := getClangPrebuiltDir(ctx)
-	moduleName := ctx.ModuleName()
-	var libName string
 
-	switch moduleName {
-	case "libclang-cpp_host_darwin":
-		libName = "libclang-cpp.dylib"
-	case "libc++_darwin":
-		libName = "libc++.dylib"
-	case "libc++abi_shared_darwin":
-		libName = "libc++abi.dylib"
-	case "libc++_static_darwin":
-		libName = "libc++.a"
-	case "libc++abi_static_darwin":
-		libName = "libc++abi.a"
-	case "libsimpleperf_readelf_darwin":
-		libName = "libsimpleperf_readelf.a"
-	default:
-		ctx.ModuleErrorf("unsupported host LLVM file group: " + moduleName)
-	}
-	lib := path.Join(clangDir, "lib", libName)
+	lib := path.Join(clangDir, proptools.String(fileGroupProps.Lib))
 
-	if hasDarwinClangPrebuilt(ctx) {
+	// On main-plus-llvm the darwin filegroup modules will exist, but the clang version is overridden to
+	// clang-dev, and there are no darwin prebuilts with that version.  Ignore any missing sources.
+	if android.ExistentPathForSource(ctx, ctx.ModuleDir(), lib).Valid() {
 		type props struct {
 			Srcs []string
 		}
@@ -672,9 +668,24 @@ func libClangRtPrebuiltObjectFactory() android.Module {
 	return module.Init()
 }
 
-func llvmDarwinFileGroupFactory() android.Module {
-	module := android.FileGroupFactory()
-	android.AddLoadHook(module, llvmDarwinFileGroup)
+type llvmHostArchFileGroupProperties struct {
+	Lib *string
+}
+
+type llvmHostArchFileGroup struct {
+	android.Module
+
+	properties llvmHostArchFileGroupProperties
+}
+
+func llvmHostArchFileGroupFactory() android.Module {
+	module := &llvmHostArchFileGroup{
+		Module: android.FileGroupFactory(),
+	}
+	module.AddProperties(&module.properties)
+	android.AddLoadHook(module, func(ctx android.LoadHookContext) {
+		llvmHostArchFileGroupHook(ctx, &module.properties)
+	})
 	return module
 }
 
@@ -703,10 +714,8 @@ func clangBuiltinHeaders(ctx android.LoadHookContext) {
 	}
 
 	p := &props{}
-	builtinHeadersDir := path.Join(
-		getClangPrebuiltDir(ctx), "lib", "clang",
-		ctx.Config().GetenvWithDefault("LLVM_RELEASE_VERSION",
-			config.ClangShortVersion(ctx)), "include")
+	builtinHeadersDir := getDirectoryInClangShortVersionLibDir(ctx, "include")
+
 	s := "$(location) " + path.Join(ctx.ModuleDir(), builtinHeadersDir) + " $(in) >$(out)"
 	p.Cmd = &s
 
