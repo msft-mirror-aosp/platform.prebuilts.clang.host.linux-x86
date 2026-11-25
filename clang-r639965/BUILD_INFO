@@ -1,0 +1,685 @@
+{
+    "attempt_id": 1,
+    "best_target_priority": 1,
+    "bid": "17033917",
+    "branch": "git_llvm-r639965-release",
+    "branch_priority": 1,
+    "build_configs": {
+        "git_llvm-r639965-release/llvm_linux_bootstrap": "17033917"
+    },
+    "build_type": "submitted",
+    "device_dir": "/mnt/disks/build-disk/src/googleplex-android/llvm-r639965-release",
+    "docker_image": "us-docker.pkg.dev/google.com/android-llvm-kokoro/android-llvm/llvm-ubuntu@sha256:cb547bc263eebef43c45adb4e108feb1d2ebcc0d790e4760755c92e11831baed",
+    "enable_docker": true,
+    "git-pull": null,
+    "git-server": "https://googleplex-android.googlesource.com",
+    "hostname": "r-7592593b13ce456e-1n7n",
+    "inc-build": false,
+    "java-version": "",
+    "last_logfile": null,
+    "out_dir": "/mnt/disks/build-disk/src/googleplex-android/llvm-r639965-release/out",
+    "parsed_manifest": {
+        "manifestServer": {},
+        "parsedDefault": {
+            "remote": "goog",
+            "revision": "llvm-r639965-release",
+            "syncJ": "4"
+        },
+        "projects": [
+            {
+                "name": "toolchain/llvm-project",
+                "path": "toolchain/llvm-project",
+                "remote": {
+                    "fetch": "https://googleplex-android.googlesource.com/",
+                    "name": "goog",
+                    "review": "https://googleplex-android.googlesource.com/"
+                },
+                "revision": "33d08a730a5118d7de26914a36f6eb56f5d957b8",
+                "upstream": "llvm-r639965-release"
+            },
+            {
+                "name": "toolchain/llvm_android",
+                "path": "toolchain/llvm_android",
+                "remote": {
+                    "fetch": "https://googleplex-android.googlesource.com/",
+                    "name": "goog",
+                    "review": "https://googleplex-android.googlesource.com/"
+                },
+                "revision": "11dec1bed4213d356a43889d281eb7a9f6df3dbb",
+                "upstream": "llvm-r639965-release"
+            },
+            {
+                "name": "toolchain/common",
+                "path": "toolchain/common",
+                "remote": {
+                    "fetch": "https://googleplex-android.googlesource.com/",
+                    "name": "goog",
+                    "review": "https://googleplex-android.googlesource.com/"
+                },
+                "revision": "0bce8b062126242872e9f3fc66760d3f76773c49",
+                "upstream": "llvm-r639965-release"
+            },
+            {
+                "name": "platform/external/toolchain-utils",
+                "path": "external/toolchain-utils",
+                "remote": {
+                    "fetch": "https://googleplex-android.googlesource.com/",
+                    "name": "goog",
+                    "review": "https://googleplex-android.googlesource.com/"
+                },
+                "revision": "9a19ea6a4995dfeabad1b5f758aacbff5f872622",
+                "upstream": "llvm-r639965-release"
+            },
+            {
+                "cloneDepth": "1",
+                "name": "platform/prebuilts/gcc/linux-x86/host/x86_64-linux-glibc2.17-4.8",
+                "path": "prebuilts/gcc/linux-x86/host/x86_64-linux-glibc2.17-4.8",
+                "remote": {
+                    "fetch": "https://googleplex-android.googlesource.com/",
+                    "name": "goog",
+                    "review": "https://googleplex-android.googlesource.com/"
+                },
+                "revision": "cfd8be07cd9a7d994ef218bf293e726ad09874b0",
+                "upstream": "llvm-r639965-release"
+            },
+            {
+                "cloneDepth": "1",
+                "name": "platform/prebuilts/gcc/linux-x86/host/x86_64-w64-mingw32-4.8",
+                "path": "prebuilts/gcc/linux-x86/host/x86_64-w64-mingw32-4.8",
+                "remote": {
+                    "fetch": "https://googleplex-android.googlesource.com/",
+                    "name": "goog",
+                    "review": "https://googleplex-android.googlesource.com/"
+                },
+                "revision": "a6c64a6502e0a89ee8ad3e3f8be97223a69e5bd7",
+                "upstream": "llvm-r639965-release"
+            },
+            {
+                "cloneDepth": "1",
+                "name": "platform/prebuilts/mingw",
+                "path": "prebuilts/mingw",
+                "remote": {
+                    "fetch": "https://googleplex-android.googlesource.com/",
+                    "name": "goog",
+                    "review": "https://googleplex-android.googlesource.com/"
+                },
+                "revision": "49612ce721df012e922d034fd2b12df103632a3c",
+                "upstream": "llvm-r639965-release"
+            },
+            {
+                "cloneDepth": "1",
+                "name": "platform/prebuilts/cmake/darwin-x86",
+                "path": "prebuilts/cmake/darwin-x86",
+                "remote": {
+                    "fetch": "https://googleplex-android.googlesource.com/",
+                    "name": "goog",
+                    "review": "https://googleplex-android.googlesource.com/"
+                },
+                "revision": "10c407d8817d5778454bb8bb24f1219d7c723b6c",
+                "upstream": "llvm-r639965-release"
+            },
+            {
+                "cloneDepth": "1",
+                "name": "platform/prebuilts/cmake/linux-arm64",
+                "path": "prebuilts/cmake/linux-arm64",
+                "remote": {
+                    "fetch": "https://googleplex-android.googlesource.com/",
+                    "name": "goog",
+                    "review": "https://googleplex-android.googlesource.com/"
+                },
+                "revision": "20526d417b6ca38b24bd4094eaaf528e2e4fb9e9",
+                "upstream": "llvm-r639965-release"
+            },
+            {
+                "cloneDepth": "1",
+                "name": "platform/prebuilts/cmake/linux-x86",
+                "path": "prebuilts/cmake/linux-x86",
+                "remote": {
+                    "fetch": "https://googleplex-android.googlesource.com/",
+                    "name": "goog",
+                    "review": "https://googleplex-android.googlesource.com/"
+                },
+                "revision": "3dfd2881b310f9fca37327eccf47660b0712c2cc",
+                "upstream": "llvm-r639965-release"
+            },
+            {
+                "cloneDepth": "1",
+                "name": "platform/prebuilts/build-tools",
+                "path": "prebuilts/build-tools",
+                "remote": {
+                    "fetch": "https://googleplex-android.googlesource.com/",
+                    "name": "goog",
+                    "review": "https://googleplex-android.googlesource.com/"
+                },
+                "revision": "2ac40160e3246d7cb49a7616688c7e39b13b764d",
+                "upstream": "llvm-r639965-release"
+            },
+            {
+                "cloneDepth": "1",
+                "name": "platform/prebuilts/ninja/darwin-x86",
+                "path": "prebuilts/ninja/darwin-x86",
+                "remote": {
+                    "fetch": "https://googleplex-android.googlesource.com/",
+                    "name": "goog",
+                    "review": "https://googleplex-android.googlesource.com/"
+                },
+                "revision": "af000e92b9b3bdac34d4864e16af790220f7a25e",
+                "upstream": "llvm-r639965-release"
+            },
+            {
+                "cloneDepth": "1",
+                "name": "platform/prebuilts/ninja/linux-arm64",
+                "path": "prebuilts/ninja/linux-arm64",
+                "remote": {
+                    "fetch": "https://googleplex-android.googlesource.com/",
+                    "name": "goog",
+                    "review": "https://googleplex-android.googlesource.com/"
+                },
+                "revision": "f5f1d6a3c3d46d64ec9d2a3f9535a01c7ec71168",
+                "upstream": "llvm-r639965-release"
+            },
+            {
+                "cloneDepth": "1",
+                "name": "platform/prebuilts/ninja/linux-x86",
+                "path": "prebuilts/ninja/linux-x86",
+                "remote": {
+                    "fetch": "https://googleplex-android.googlesource.com/",
+                    "name": "goog",
+                    "review": "https://googleplex-android.googlesource.com/"
+                },
+                "revision": "887091ebadd51a86481129766b46bb292efa9efb",
+                "upstream": "llvm-r639965-release"
+            },
+            {
+                "cloneDepth": "1",
+                "group": [
+                    "darwin",
+                    "pdk",
+                    "tradefed"
+                ],
+                "name": "platform/prebuilts/go/darwin-x86",
+                "path": "prebuilts/go/darwin-x86",
+                "remote": {
+                    "fetch": "https://googleplex-android.googlesource.com/",
+                    "name": "goog",
+                    "review": "https://googleplex-android.googlesource.com/"
+                },
+                "revision": "062d41f317586a3292257c7d00573aff1402a303",
+                "upstream": "llvm-r639965-release"
+            },
+            {
+                "cloneDepth": "1",
+                "group": [
+                    "linux",
+                    "pdk",
+                    "tradefed"
+                ],
+                "name": "platform/prebuilts/go/linux-arm64",
+                "path": "prebuilts/go/linux-arm64",
+                "remote": {
+                    "fetch": "https://googleplex-android.googlesource.com/",
+                    "name": "goog",
+                    "review": "https://googleplex-android.googlesource.com/"
+                },
+                "revision": "e43f55ecfa37ae2ce99ca8ddf6cb9e3870ae26dc",
+                "upstream": "llvm-r639965-release"
+            },
+            {
+                "cloneDepth": "1",
+                "group": [
+                    "linux",
+                    "pdk",
+                    "tradefed"
+                ],
+                "name": "platform/prebuilts/go/linux-x86",
+                "path": "prebuilts/go/linux-x86",
+                "remote": {
+                    "fetch": "https://googleplex-android.googlesource.com/",
+                    "name": "goog",
+                    "review": "https://googleplex-android.googlesource.com/"
+                },
+                "revision": "70dbf08d764aab9b9d4dbc9f1799aa51aa09bee1",
+                "upstream": "llvm-r639965-release"
+            },
+            {
+                "name": "platform/external/zstd",
+                "path": "external/zstd",
+                "remote": {
+                    "fetch": "https://googleplex-android.googlesource.com/",
+                    "name": "goog",
+                    "review": "https://googleplex-android.googlesource.com/"
+                },
+                "revision": "9bf89edb5a03f81692e452b1723204eb1b8d38f5",
+                "upstream": "llvm-r639965-release"
+            },
+            {
+                "name": "platform/external/libedit",
+                "path": "external/libedit",
+                "remote": {
+                    "fetch": "https://googleplex-android.googlesource.com/",
+                    "name": "goog",
+                    "review": "https://googleplex-android.googlesource.com/"
+                },
+                "revision": "084a7050a35833daf15c7f02968920676ee53bbe",
+                "upstream": "llvm-r639965-release"
+            },
+            {
+                "name": "platform/external/swig",
+                "path": "external/swig",
+                "remote": {
+                    "fetch": "https://googleplex-android.googlesource.com/",
+                    "name": "goog",
+                    "review": "https://googleplex-android.googlesource.com/"
+                },
+                "revision": "84d3e7d2b4be6b6a95bf29f15600f6a22ed234a0",
+                "upstream": "llvm-r639965-release"
+            },
+            {
+                "name": "toolchain/xz",
+                "path": "toolchain/xz",
+                "remote": {
+                    "fetch": "https://googleplex-android.googlesource.com/",
+                    "name": "goog",
+                    "review": "https://googleplex-android.googlesource.com/"
+                },
+                "revision": "344ec8838064682d8803fa483bee7e4455cbddac",
+                "upstream": "llvm-r639965-release"
+            },
+            {
+                "name": "platform/external/libxml2",
+                "path": "external/libxml2",
+                "remote": {
+                    "fetch": "https://googleplex-android.googlesource.com/",
+                    "name": "goog",
+                    "review": "https://googleplex-android.googlesource.com/"
+                },
+                "revision": "8fc553d6a9ffeb438e7c6e70c0e4559f6bd021f5",
+                "upstream": "llvm-r639965-release"
+            },
+            {
+                "name": "platform/external/ncurses",
+                "path": "external/libncurses",
+                "remote": {
+                    "fetch": "https://googleplex-android.googlesource.com/",
+                    "name": "goog",
+                    "review": "https://googleplex-android.googlesource.com/"
+                },
+                "revision": "1b8375853faa1dd56fdc291e428705eec8fd024e",
+                "upstream": "llvm-r639965-release"
+            },
+            {
+                "cloneDepth": "1",
+                "name": "trusty/external/musl",
+                "path": "external/trusty/musl",
+                "remote": {
+                    "fetch": "https://googleplex-android.googlesource.com/",
+                    "name": "goog",
+                    "review": "https://googleplex-android.googlesource.com/"
+                },
+                "revision": "253b4013340231f5347a500bddaaefbe70e1b2fe",
+                "upstream": "llvm-r639965-release"
+            },
+            {
+                "cloneDepth": "1",
+                "name": "platform/prebuilts/python/linux-arm64",
+                "path": "prebuilts/python/linux-arm64",
+                "remote": {
+                    "fetch": "https://googleplex-android.googlesource.com/",
+                    "name": "goog",
+                    "review": "https://googleplex-android.googlesource.com/"
+                },
+                "revision": "cc693ae6a2879e4fe3a640c46a8ea611388c8dcf",
+                "upstream": "llvm-r639965-release"
+            },
+            {
+                "cloneDepth": "1",
+                "name": "platform/prebuilts/python/linux-x86",
+                "path": "prebuilts/python/linux-x86",
+                "remote": {
+                    "fetch": "https://googleplex-android.googlesource.com/",
+                    "name": "goog",
+                    "review": "https://googleplex-android.googlesource.com/"
+                },
+                "revision": "30c044d4cb071e55e5e3298bab1cfc22f14a6a62",
+                "upstream": "llvm-r639965-release"
+            },
+            {
+                "cloneDepth": "1",
+                "name": "platform/prebuilts/python/darwin-x86",
+                "path": "prebuilts/python/darwin-x86",
+                "remote": {
+                    "fetch": "https://googleplex-android.googlesource.com/",
+                    "name": "goog",
+                    "review": "https://googleplex-android.googlesource.com/"
+                },
+                "revision": "d3e064ccdaf8103eab245d9ca32e7bf8337439a8",
+                "upstream": "llvm-r639965-release"
+            },
+            {
+                "cloneDepth": "1",
+                "name": "platform/prebuilts/python/windows-x86",
+                "path": "prebuilts/python/windows-x86",
+                "remote": {
+                    "fetch": "https://googleplex-android.googlesource.com/",
+                    "name": "goog",
+                    "review": "https://googleplex-android.googlesource.com/"
+                },
+                "revision": "653561f02cebdacb77c70f3e57775f35a68c9085",
+                "upstream": "llvm-r639965-release"
+            },
+            {
+                "cloneDepth": "1",
+                "name": "platform/prebuilts/clang/host/darwin-x86",
+                "path": "prebuilts/clang/host/darwin-x86",
+                "remote": {
+                    "fetch": "https://googleplex-android.googlesource.com/",
+                    "name": "goog",
+                    "review": "https://googleplex-android.googlesource.com/"
+                },
+                "revision": "0d224c7e24a75d61498f18539cb3bf49593254f2",
+                "upstream": "llvm-r639965-release"
+            },
+            {
+                "cloneDepth": "1",
+                "name": "platform/prebuilts/clang/host/linux-arm64",
+                "path": "prebuilts/clang/host/linux-arm64",
+                "remote": {
+                    "fetch": "https://googleplex-android.googlesource.com/",
+                    "name": "goog",
+                    "review": "https://googleplex-android.googlesource.com/"
+                },
+                "revision": "a0de3c87742a201c611b268af2534a640988d2d0",
+                "upstream": "llvm-r639965-release"
+            },
+            {
+                "cloneDepth": "1",
+                "name": "platform/prebuilts/clang/host/linux-x86",
+                "path": "prebuilts/clang/host/linux-x86",
+                "remote": {
+                    "fetch": "https://googleplex-android.googlesource.com/",
+                    "name": "goog",
+                    "review": "https://googleplex-android.googlesource.com/"
+                },
+                "revision": "7daac48b505331bd036ccb36f84fafb418f3b5ec",
+                "upstream": "llvm-r639965-release"
+            },
+            {
+                "cloneDepth": "1",
+                "name": "platform/prebuilts/clang/host/windows-x86",
+                "path": "prebuilts/clang/host/windows-x86",
+                "remote": {
+                    "fetch": "https://googleplex-android.googlesource.com/",
+                    "name": "goog",
+                    "review": "https://googleplex-android.googlesource.com/"
+                },
+                "revision": "c8c4f5ccd11764136b5165e8cda2fd0c3afad489",
+                "upstream": "llvm-r639965-release"
+            },
+            {
+                "cloneDepth": "1",
+                "name": "toolchain/prebuilts/ndk/releases",
+                "path": "toolchain/prebuilts/ndk/releases",
+                "remote": {
+                    "fetch": "https://googleplex-android.googlesource.com/",
+                    "name": "goog",
+                    "review": "https://googleplex-android.googlesource.com/"
+                },
+                "revision": "0a457510088abc4c5706f87d72e50814402dde87",
+                "upstream": "llvm-r639965-release"
+            },
+            {
+                "name": "platform/tools/repohooks",
+                "path": "tools/repohooks",
+                "remote": {
+                    "fetch": "https://googleplex-android.googlesource.com/",
+                    "name": "goog",
+                    "review": "https://googleplex-android.googlesource.com/"
+                },
+                "revision": "080854aaeface60f7dcf485ffad42ef3c7335003",
+                "upstream": "llvm-r639965-release"
+            },
+            {
+                "group": [
+                    "vendor",
+                    "sysui-studio"
+                ],
+                "name": "platform/vendor/unbundled_google/tools/gemini-utils",
+                "path": "vendor/unbundled_google/tools/gemini-utils",
+                "remote": {
+                    "fetch": "https://googleplex-android.googlesource.com/",
+                    "name": "goog",
+                    "review": "https://googleplex-android.googlesource.com/"
+                },
+                "revision": "5868527d5bce088a36859cadf35be26f32b56533",
+                "upstream": "llvm-r639965-release"
+            },
+            {
+                "name": "platform/manifest",
+                "revision": "748beea543818bf92d6eb5e4c397c4c7340a8dfb"
+            }
+        ],
+        "remote": [
+            {
+                "fetch": "https://googleplex-android.googlesource.com/",
+                "name": "goog",
+                "review": "https://googleplex-android.googlesource.com/"
+            }
+        ],
+        "repoHooks": {
+            "enabledList": "pre-upload",
+            "inProject": "platform/tools/repohooks"
+        }
+    },
+    "platform": "linux",
+    "proof_build": false,
+    "repo-dict": {
+        "platform/external/libedit": "084a7050a35833daf15c7f02968920676ee53bbe",
+        "platform/external/libxml2": "8fc553d6a9ffeb438e7c6e70c0e4559f6bd021f5",
+        "platform/external/ncurses": "1b8375853faa1dd56fdc291e428705eec8fd024e",
+        "platform/external/swig": "84d3e7d2b4be6b6a95bf29f15600f6a22ed234a0",
+        "platform/external/toolchain-utils": "9a19ea6a4995dfeabad1b5f758aacbff5f872622",
+        "platform/external/zstd": "9bf89edb5a03f81692e452b1723204eb1b8d38f5",
+        "platform/manifest": "748beea543818bf92d6eb5e4c397c4c7340a8dfb",
+        "platform/prebuilts/build-tools": "2ac40160e3246d7cb49a7616688c7e39b13b764d",
+        "platform/prebuilts/clang/host/darwin-x86": "0d224c7e24a75d61498f18539cb3bf49593254f2",
+        "platform/prebuilts/clang/host/linux-arm64": "a0de3c87742a201c611b268af2534a640988d2d0",
+        "platform/prebuilts/clang/host/linux-x86": "7daac48b505331bd036ccb36f84fafb418f3b5ec",
+        "platform/prebuilts/clang/host/windows-x86": "c8c4f5ccd11764136b5165e8cda2fd0c3afad489",
+        "platform/prebuilts/cmake/darwin-x86": "10c407d8817d5778454bb8bb24f1219d7c723b6c",
+        "platform/prebuilts/cmake/linux-arm64": "20526d417b6ca38b24bd4094eaaf528e2e4fb9e9",
+        "platform/prebuilts/cmake/linux-x86": "3dfd2881b310f9fca37327eccf47660b0712c2cc",
+        "platform/prebuilts/gcc/linux-x86/host/x86_64-linux-glibc2.17-4.8": "cfd8be07cd9a7d994ef218bf293e726ad09874b0",
+        "platform/prebuilts/gcc/linux-x86/host/x86_64-w64-mingw32-4.8": "a6c64a6502e0a89ee8ad3e3f8be97223a69e5bd7",
+        "platform/prebuilts/go/darwin-x86": "062d41f317586a3292257c7d00573aff1402a303",
+        "platform/prebuilts/go/linux-arm64": "e43f55ecfa37ae2ce99ca8ddf6cb9e3870ae26dc",
+        "platform/prebuilts/go/linux-x86": "70dbf08d764aab9b9d4dbc9f1799aa51aa09bee1",
+        "platform/prebuilts/mingw": "49612ce721df012e922d034fd2b12df103632a3c",
+        "platform/prebuilts/ninja/darwin-x86": "af000e92b9b3bdac34d4864e16af790220f7a25e",
+        "platform/prebuilts/ninja/linux-arm64": "f5f1d6a3c3d46d64ec9d2a3f9535a01c7ec71168",
+        "platform/prebuilts/ninja/linux-x86": "887091ebadd51a86481129766b46bb292efa9efb",
+        "platform/prebuilts/python/darwin-x86": "d3e064ccdaf8103eab245d9ca32e7bf8337439a8",
+        "platform/prebuilts/python/linux-arm64": "cc693ae6a2879e4fe3a640c46a8ea611388c8dcf",
+        "platform/prebuilts/python/linux-x86": "30c044d4cb071e55e5e3298bab1cfc22f14a6a62",
+        "platform/prebuilts/python/windows-x86": "653561f02cebdacb77c70f3e57775f35a68c9085",
+        "platform/tools/repohooks": "080854aaeface60f7dcf485ffad42ef3c7335003",
+        "platform/vendor/unbundled_google/tools/gemini-utils": "5868527d5bce088a36859cadf35be26f32b56533",
+        "toolchain/common": "0bce8b062126242872e9f3fc66760d3f76773c49",
+        "toolchain/llvm-project": "33d08a730a5118d7de26914a36f6eb56f5d957b8",
+        "toolchain/llvm_android": "11dec1bed4213d356a43889d281eb7a9f6df3dbb",
+        "toolchain/prebuilts/ndk/releases": "0a457510088abc4c5706f87d72e50814402dde87",
+        "toolchain/xz": "344ec8838064682d8803fa483bee7e4455cbddac",
+        "trusty/external/musl": "253b4013340231f5347a500bddaaefbe70e1b2fe"
+    },
+    "repo-init-branch": "llvm-r639965-release",
+    "repo-manifest": "platform/manifest",
+    "repo_manifest_file": "default.xml",
+    "reset_image_build": false,
+    "src_ctrl": "repo",
+    "sync_finish_time": 1795584385.5199966,
+    "sync_start_time": 1795584273.4465647,
+    "sync_succeed": 1,
+    "target": {
+        "apiary_target": "llvm_linux",
+        "dir_list": [
+            "manifest_17033917.xml",
+            "applied.prop",
+            "build_info.json",
+            "build_times.txt",
+            "clang-17033917-linux-x86.tar.xz",
+            "repo.prop",
+            "multiple.intoto.jsonl",
+            "logs/init_build_config.textproto",
+            "logs/execute_build_config.textproto",
+            "logs/buildbot_trace.trace",
+            "logs/git_metrics.textproto",
+            "logs/build_tee_error.log",
+            "logs/STARTED",
+            "logs/SUCCEEDED",
+            "logs/git.log",
+            "logs/execute_build_result.textproto",
+            "logs/git_thread.log",
+            "logs/build.log",
+            "logs/resource_utilization/cpu_time.log",
+            "logs/resource_utilization/memory_usage.log",
+            "logs/resource_utilization/memory_usage.json",
+            "logs/resource_utilization/disk_usage.log",
+            "logs/resource_utilization/cpu_time.json",
+            "logs/resource_utilization/disk_usage.json",
+            "logs/resource_utilization/cpu_usage.log",
+            "logs/resource_utilization/cpu_usage.json",
+            "BUILD_INFO"
+        ],
+        "dist-dir": "/buildbot/dist_dirs/git_llvm-r639965-release-linux-llvm/17033917",
+        "name": "llvm_linux",
+        "rules": [
+            [
+                "DIST_DIR=%dist_dir% OUT_DIR=out BUILD_NAME=%bid% prebuilts/python/linux-x86/bin/python3 toolchain/llvm_android/dispatch.py git_main-llvm-toolchain llvm_linux",
+                "build.log",
+                true,
+                false
+            ]
+        ],
+        "storage_path": "/bigstore/android-build/builds/git_llvm-r639965-release-linux-llvm_linux/17033917/eea7636b21c9c2c78e7be1da3686b8376102a02d71568dfe96b339a73fbcad5e/1",
+        "target_finish_time": 1795590726.1310868,
+        "target_start_time": 1795584386.3167233,
+        "target_status": 1
+    },
+    "trident_usage": {
+        "external_disk_no_space": false,
+        "trident_used": false
+    },
+    "use_goma": false,
+    "worknode": {
+        "containerId": "L34700030236654718",
+        "creationTimeMillis": "1795582787943",
+        "currentAttempt": {
+            "attemptId": "ij6FV5B+jcZGoGKFpfUfZQ==",
+            "progressMessages": [
+                {
+                    "displayMessage": "Build 17033917 for node L34700030236654718:N37200031363791140 has been inserted",
+                    "messageString": "Build 17033917 for node L34700030236654718:N37200031363791140 has been inserted",
+                    "timeMillis": "1795584170210"
+                }
+            ],
+            "startTimeMillis": "1795584168535"
+        },
+        "heartbeatTimeMillis": "86400000",
+        "id": "L34700030236654718:N37200031363791140",
+        "inputEdges": [
+            {
+                "neighborId": "L34700030236654718:N08100031363791134"
+            },
+            {
+                "neighborId": "L34700030236654718:N73300031363791146"
+            }
+        ],
+        "isFinal": false,
+        "lastUpdatedMillis": "1795584255725",
+        "nodeClass": "postsubmit",
+        "retryStatus": {
+            "maximumRetries": 4,
+            "retryCount": 0
+        },
+        "revision": "IWDAOSU3cZ/mzAC9T+om/g==",
+        "status": "scheduled",
+        "statusHistory": [
+            {
+                "status": "CREATED",
+                "timestampMillis": "1795582787943"
+            },
+            {
+                "status": "PENDING",
+                "timestampMillis": "1795584168195"
+            },
+            {
+                "status": "SCHEDULED",
+                "timestampMillis": "1795584168535"
+            }
+        ],
+        "workExecutorType": "submittedBuild",
+        "workParameters": {
+            "submittedBuild": {
+                "branch": "git_llvm-r639965-release",
+                "branchConfig": {
+                    "sloTier": "BEST_EFFORT"
+                },
+                "buildDependencies": [
+                    {
+                        "dependencyBuildId": "17033917",
+                        "dependencyInfo": {
+                            "artifactPrefix": [
+                                "stage1-install"
+                            ],
+                            "branch": "git_llvm-r639965-release",
+                            "destDir": "artifacts/linux_bootstrap",
+                            "target": "llvm_linux_bootstrap"
+                        }
+                    }
+                ],
+                "buildId": "17033917",
+                "gerritPollerTimestamp": "1795582701481",
+                "manuallyTriggered": false,
+                "syncTimeoutSecond": 5400,
+                "target": {
+                    "buildCommand": [
+                        "DIST_DIR=%dist_dir% OUT_DIR=out BUILD_NAME=%bid% prebuilts/python/linux-x86/bin/python3 toolchain/llvm_android/dispatch.py git_main-llvm-toolchain llvm_linux"
+                    ],
+                    "buildPlatform": "linux",
+                    "dependencyTarget": [
+                        {
+                            "artifactPrefix": [
+                                "stage1-install"
+                            ],
+                            "destDir": "artifacts/linux_bootstrap",
+                            "targetName": "llvm_linux_bootstrap"
+                        }
+                    ],
+                    "disabled": false,
+                    "dockerInfo": {
+                        "dockerRepo": "us-docker.pkg.dev/google.com:android-llvm-kokoro/android-llvm/llvm-ubuntu",
+                        "tag": "r639965"
+                    },
+                    "enableReleaseBuildChaining": false,
+                    "flashstation": {
+                        "enabled": true
+                    },
+                    "incrementalBuild": false,
+                    "launchcontrolName": "llvm_linux",
+                    "name": "llvm_linux",
+                    "platformVersion": "docker",
+                    "priority": "LOW",
+                    "product": "linux",
+                    "provenanceInfo": {
+                        "bbcpDepotContextCl": 1025889434,
+                        "bbcpFileApiPath": "/google_built/overlay/latest/busytown/google3/wireless/android/launchcontrol/config/branch_config.asciipb",
+                        "branchConfigPath": "google3/wireless/android/launchcontrol/config/branch_config.asciipb"
+                    },
+                    "rbeSupported": true,
+                    "releaseBranch": true,
+                    "target": "llvm_linux"
+                }
+            }
+        },
+        "workerId": "buildassembler_buildnotifier_workers"
+    }
+}
