@@ -1,13 +1,1 @@
-# Default maintainers and code reviewers:
-pirama@google.com
-sharjeelkhan@google.com
-venk@google.com
-yabinc@google.com
-yikong@google.com
-ndesaulniers@google.com
-
-# mailing list cannot be a reviewer yet
-# android-llvm-dev+owners-review@google.com
-
-# The owners of the build system are allowed to change the pertinent files
-per-file *.bzl,BUILD.bazel = file:platform/build/soong:/OWNERS
+include platform/tools/adt_infra_internal:/OWNERS
