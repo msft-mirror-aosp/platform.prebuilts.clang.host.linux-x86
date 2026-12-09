@@ -115,6 +115,10 @@ LLVM Users
   * Look for "ANDROID_CLANG_VERSION" in [libcxx/utils/ci/docker/docker-compose.yml](https://github.com/llvm/llvm-project/blob/main/libcxx/utils/ci/docker/docker-compose.yml)
   * See [Updating Android Clang and NDK sysroot](https://g3doc.corp.google.com/company/teams/android-llvm/building_and_testing/libcxx_upstream_testing.md#updating-android-clang-and-ndk-sysroot) for how to update it.
 
+* **MinGW**
+  * Currently clang-r639965
+  * Look for "CLANG_VERSION" in [toolchain/mingw/android/utils.py](https://googleplex-android.git.corp.google.com/toolchain/mingw/+/refs/heads/main/android/utils.py)
+
 Prebuilt Versions
 -----------------
 
