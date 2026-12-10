@@ -1,1 +1,1 @@
-All contents in clang-stable are copies of clang-r614150.
+All contents in clang-stable are copies of clang-r639965.
