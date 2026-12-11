@@ -439,8 +439,9 @@ func llvmPrebuiltBuildTool(ctx android.LoadHookContext) {
 		Enabled *bool
 		Target  struct {
 			Host_linux_x86_64 struct {
-				Enabled *bool
-				Src     *string
+				Enabled         *bool
+				Src             *string
+				Needs_host_libz *bool
 			}
 			Host_linux_arm64 struct {
 				Enabled *bool
@@ -453,6 +454,7 @@ func llvmPrebuiltBuildTool(ctx android.LoadHookContext) {
 	p.Enabled = proptools.BoolPtr(false)
 	p.Target.Host_linux_x86_64.Enabled = proptools.BoolPtr(true)
 	p.Target.Host_linux_x86_64.Src = &src
+	p.Target.Host_linux_x86_64.Needs_host_libz = proptools.BoolPtr(true)
 
 	if hasLinuxArm64ClangPrebuilt(ctx) {
 		p.Target.Host_linux_arm64.Enabled = proptools.BoolPtr(true)
