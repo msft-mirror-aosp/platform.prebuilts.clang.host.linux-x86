@@ -411,10 +411,10 @@ func llvmPrebuiltLibraryStatic(ctx android.LoadHookContext) {
 		invokeOnAndroidTargets(&p.Target, func(ap *archInnerProps, arch string) {
 			ap.Srcs = []string{filepath.Join(libDir, arch, name)}
 		})
-		p.Target.Linux_musl_x86.Srcs = []string{filepath.Join(libDir, "i686-unknown-linux-musl/lib", name)}
-		p.Target.Linux_musl_x86_64.Srcs = []string{filepath.Join(libDir, "x86_64-unknown-linux-musl/lib", name)}
-		p.Target.Linux_musl_arm.Srcs = []string{filepath.Join(libDir, "arm-unknown-linux-musleabihf/lib", name)}
-		p.Target.Linux_musl_arm64.Srcs = []string{filepath.Join(libDir, "aarch64-unknown-linux-musl/lib", name)}
+		p.Target.Linux_musl_x86.Srcs = []string{filepath.Join(clangDir, "lib", "i686-unknown-linux-musl", name)}
+		p.Target.Linux_musl_x86_64.Srcs = []string{filepath.Join(clangDir, "lib", "x86_64-unknown-linux-musl", name)}
+		p.Target.Linux_musl_arm.Srcs = []string{filepath.Join(clangDir, "lib", "arm-unknown-linux-musleabihf", name)}
+		p.Target.Linux_musl_arm64.Srcs = []string{filepath.Join(clangDir, "lib", "aarch64-unknown-linux-musl", name)}
 		p.Target.Linux_glibc_x86.Srcs = []string{filepath.Join(clangDir, "lib", "i386-unknown-linux-gnu", name)}
 		p.Target.Linux_glibc_x86_64.Srcs = []string{filepath.Join(clangDir, "lib", "x86_64-unknown-linux-gnu", name)}
 		p.Target.Linux_glibc_arm.Srcs = []string{filepath.Join(clangDir, "lib", "arm-unknown-linux-gnueabihf", name)}
@@ -541,14 +541,14 @@ func libClangRtPrebuiltLibraryShared(ctx android.LoadHookContext, libProps *preb
 	p.Target.Linux_glibc_arm.Stem = proptools.StringPtr(name + suffix)
 	p.Target.Linux_glibc_arm64.Srcs = []string{filepath.Join(libDir, "../aarch64-unknown-linux-gnu", name+suffix+".so")}
 	p.Target.Linux_glibc_arm64.Stem = proptools.StringPtr(name + suffix)
-	p.Target.Linux_musl_x86.Srcs = []string{filepath.Join(libDir, "i686-unknown-linux-musl/lib/linux", name+"-i386"+suffix+".so")}
-	p.Target.Linux_musl_x86.Stem = proptools.StringPtr(name + "-i386" + suffix)
-	p.Target.Linux_musl_x86_64.Srcs = []string{filepath.Join(libDir, "x86_64-unknown-linux-musl/lib/linux", name+"-x86_64"+suffix+".so")}
-	p.Target.Linux_musl_x86_64.Stem = proptools.StringPtr(name + "-x86_64" + suffix)
-	p.Target.Linux_musl_arm.Srcs = []string{filepath.Join(libDir, "arm-unknown-linux-musleabihf/lib/linux", name+"-armhf"+suffix+".so")}
-	p.Target.Linux_musl_arm.Stem = proptools.StringPtr(name + "-armhf" + suffix)
-	p.Target.Linux_musl_arm64.Srcs = []string{filepath.Join(libDir, "aarch64-unknown-linux-musl/lib/linux", name+"-aarch64"+suffix+".so")}
-	p.Target.Linux_musl_arm64.Stem = proptools.StringPtr(name + "-aarch64" + suffix)
+	p.Target.Linux_musl_x86.Srcs = []string{filepath.Join(libDir, "../i686-unknown-linux-musl", name+suffix+".so")}
+	p.Target.Linux_musl_x86.Stem = proptools.StringPtr(name + suffix)
+	p.Target.Linux_musl_x86_64.Srcs = []string{filepath.Join(libDir, "../x86_64-unknown-linux-musl", name+suffix+".so")}
+	p.Target.Linux_musl_x86_64.Stem = proptools.StringPtr(name + suffix)
+	p.Target.Linux_musl_arm.Srcs = []string{filepath.Join(libDir, "../arm-unknown-linux-musleabihf", name+suffix+".so")}
+	p.Target.Linux_musl_arm.Stem = proptools.StringPtr(name + suffix)
+	p.Target.Linux_musl_arm64.Srcs = []string{filepath.Join(libDir, "../aarch64-unknown-linux-musl", name+suffix+".so")}
+	p.Target.Linux_musl_arm64.Stem = proptools.StringPtr(name + suffix)
 
 	p.System_shared_libs = []string{}
 	p.No_libcrt = proptools.BoolPtr(true)
@@ -611,10 +611,10 @@ func libClangRtPrebuiltLibraryStatic(ctx android.LoadHookContext, libProps *preb
 	p.Target.Linux_glibc_x86_64.Srcs = []string{filepath.Join(libDir, "../x86_64-unknown-linux-gnu", name+suffix+".a")}
 	p.Target.Linux_glibc_arm.Srcs = []string{filepath.Join(libDir, "../arm-unknown-linux-gnueabihf", name+suffix+".a")}
 	p.Target.Linux_glibc_arm64.Srcs = []string{filepath.Join(libDir, "../aarch64-unknown-linux-gnu", name+suffix+".a")}
-	p.Target.Linux_musl_x86.Srcs = []string{filepath.Join(libDir, "i686-unknown-linux-musl/lib/linux", name+"-i386"+suffix+".a")}
-	p.Target.Linux_musl_x86_64.Srcs = []string{filepath.Join(libDir, "x86_64-unknown-linux-musl/lib/linux", name+"-x86_64"+suffix+".a")}
-	p.Target.Linux_musl_arm.Srcs = []string{filepath.Join(libDir, "arm-unknown-linux-musleabihf/lib/linux", name+"-armhf"+suffix+".a")}
-	p.Target.Linux_musl_arm64.Srcs = []string{filepath.Join(libDir, "aarch64-unknown-linux-musl/lib/linux", name+"-aarch64"+suffix+".a")}
+	p.Target.Linux_musl_x86.Srcs = []string{filepath.Join(libDir, "../i686-unknown-linux-musl", name+suffix+".a")}
+	p.Target.Linux_musl_x86_64.Srcs = []string{filepath.Join(libDir, "../x86_64-unknown-linux-musl", name+suffix+".a")}
+	p.Target.Linux_musl_arm.Srcs = []string{filepath.Join(libDir, "../arm-unknown-linux-musleabihf", name+suffix+".a")}
+	p.Target.Linux_musl_arm64.Srcs = []string{filepath.Join(libDir, "../aarch64-unknown-linux-musl", name+suffix+".a")}
 	p.System_shared_libs = []string{}
 	p.No_libcrt = proptools.BoolPtr(true)
 	p.Stl = proptools.StringPtr("none")
@@ -648,8 +648,8 @@ func libClangRtPrebuiltObject(ctx android.LoadHookContext) {
 	p := &props{}
 	p.Arch.X86.Srcs = []string{filepath.Join(libDir, "../i386-unknown-linux-gnu", name+".o")}
 	p.Arch.X86_64.Srcs = []string{filepath.Join(libDir, "../x86_64-unknown-linux-gnu", name+".o")}
-	p.Arch.Arm.Srcs = []string{filepath.Join(libDir, "arm-unknown-linux-musleabihf/lib/linux", name+"-armhf.o")}
-	p.Arch.Arm64.Srcs = []string{filepath.Join(libDir, "aarch64-unknown-linux-musl/lib/linux", name+"-aarch64.o")}
+	p.Arch.Arm.Srcs = []string{filepath.Join(libDir, "../arm-unknown-linux-musleabihf", name+".o")}
+	p.Arch.Arm64.Srcs = []string{filepath.Join(libDir, "../aarch64-unknown-linux-musl", name+".o")}
 	p.System_shared_libs = []string{}
 	p.Stl = proptools.StringPtr("none")
 	ctx.AppendProperties(p)
