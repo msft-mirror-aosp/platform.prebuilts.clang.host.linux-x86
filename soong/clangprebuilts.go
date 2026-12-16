@@ -319,6 +319,8 @@ func llvmPrebuiltLibraryStatic(ctx android.LoadHookContext) {
 	}
 
 	p := &props{}
+	// Only configure Windows runtimes when Windows targets are enabled.
+	hasWindowsTarget := len(ctx.Config().Targets[android.Windows]) > 0
 
 	if moduleName == "libc++_static" {
 		invokeOnAndroidTargets(&p.Target, func(ap *archInnerProps, arch string) {
@@ -337,8 +339,10 @@ func llvmPrebuiltLibraryStatic(ctx android.LoadHookContext) {
 		setHostProps(&p.Target.Linux_musl_arm64, "aarch64-unknown-linux-musl")
 		setHostProps(&p.Target.Linux_musl_x86, "i686-unknown-linux-musl")
 		setHostProps(&p.Target.Linux_musl_x86_64, "x86_64-unknown-linux-musl")
-		setHostProps(&p.Target.Windows_x86, windowsRuntimeDir(ctx, clangDir, "i686"))
-		setHostProps(&p.Target.Windows_x86_64, windowsRuntimeDir(ctx, clangDir, "x86_64"))
+		if hasWindowsTarget {
+			setHostProps(&p.Target.Windows_x86, windowsRuntimeDir(ctx, clangDir, "i686"))
+			setHostProps(&p.Target.Windows_x86_64, windowsRuntimeDir(ctx, clangDir, "x86_64"))
+		}
 		if hasDarwinClangPrebuilt(ctx) {
 			p.Target.Darwin.Srcs = []string{":libc++_static_darwin"}
 			// TODO: At the moment, the Darwin __config_site header is the same as the
@@ -372,8 +376,10 @@ func llvmPrebuiltLibraryStatic(ctx android.LoadHookContext) {
 		p.Target.Linux_glibc_x86_64.Srcs = []string{filepath.Join(clangDir, "lib", "x86_64-unknown-linux-gnu", name)}
 		p.Target.Linux_glibc_arm.Srcs = []string{filepath.Join(clangDir, "lib", "arm-unknown-linux-gnueabihf", name)}
 		p.Target.Linux_glibc_arm64.Srcs = []string{filepath.Join(clangDir, "lib", "aarch64-unknown-linux-gnu", name)}
-		p.Target.Windows_x86.Srcs = []string{filepath.Join(clangDir, "lib", windowsRuntimeDir(ctx, clangDir, "i686"), name)}
-		p.Target.Windows_x86_64.Srcs = []string{filepath.Join(clangDir, "lib", windowsRuntimeDir(ctx, clangDir, "x86_64"), name)}
+		if hasWindowsTarget {
+			p.Target.Windows_x86.Srcs = []string{filepath.Join(clangDir, "lib", windowsRuntimeDir(ctx, clangDir, "i686"), name)}
+			p.Target.Windows_x86_64.Srcs = []string{filepath.Join(clangDir, "lib", windowsRuntimeDir(ctx, clangDir, "x86_64"), name)}
+		}
 		if hasDarwinClangPrebuilt(ctx) {
 			p.Target.Darwin.Srcs = []string{":libc++abi_static_darwin"}
 		}
@@ -393,7 +399,9 @@ func llvmPrebuiltLibraryStatic(ctx android.LoadHookContext) {
 		p.Target.Linux_glibc_arm64.Srcs = []string{filepath.Join(libDir, "aarch64-unknown-linux-musl/lib", name)}
 		p.Target.Linux_musl_x86_64.Srcs = []string{filepath.Join(libDir, "x86_64-unknown-linux-musl/lib", name)}
 		p.Target.Linux_musl_arm64.Srcs = []string{filepath.Join(libDir, "aarch64-unknown-linux-musl/lib", name)}
-		p.Target.Windows_x86_64.Srcs = []string{filepath.Join(clangDir, "lib", windowsRuntimeDir(ctx, clangDir, "x86_64"), name)}
+		if hasWindowsTarget {
+			p.Target.Windows_x86_64.Srcs = []string{filepath.Join(clangDir, "lib", windowsRuntimeDir(ctx, clangDir, "x86_64"), name)}
+		}
 		if hasDarwinClangPrebuilt(ctx) {
 			p.Target.Darwin.Srcs = []string{":libsimpleperf_readelf_darwin"}
 		}
@@ -419,7 +427,7 @@ func llvmPrebuiltLibraryStatic(ctx android.LoadHookContext) {
 		p.Target.Linux_glibc_x86_64.Srcs = []string{filepath.Join(clangDir, "lib", "x86_64-unknown-linux-gnu", name)}
 		p.Target.Linux_glibc_arm.Srcs = []string{filepath.Join(clangDir, "lib", "arm-unknown-linux-gnueabihf", name)}
 		p.Target.Linux_glibc_arm64.Srcs = []string{filepath.Join(clangDir, "lib", "aarch64-unknown-linux-gnu", name)}
-		if moduleName == "libunwind" && config.UseClangMingwFlag(ctx.Config()) {
+		if moduleName == "libunwind" && hasWindowsTarget && config.UseClangMingwFlag(ctx.Config()) {
 			p.Target.Windows_x86.Enabled = proptools.BoolPtr(true)
 			p.Target.Windows_x86.Srcs = []string{filepath.Join(clangDir, "lib", windowsRuntimeDir(ctx, clangDir, "i686"), name)}
 			p.Target.Windows_x86_64.Enabled = proptools.BoolPtr(true)
