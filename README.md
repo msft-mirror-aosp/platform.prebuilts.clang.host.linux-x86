@@ -52,7 +52,7 @@ LLVM Users
   * Look for "clang-" in [ndk/toolchains.py](https://source.corp.google.com/h/googleplex-android/platform/superproject/main-ndk/+/main-ndk:ndk/ndk/toolchains.py) in internal code search.
 
 * [**Trusty**](https://source.android.com/security/trusty/)
-  * Currently clang-r614150
+  * Currently clang-r639965
   * Look for "clang-" in [vendor/google/aosp/scripts/envsetup.sh](https://googleplex-android.git.corp.google.com/trusty/vendor/google/aosp/+/master/scripts/envsetup.sh).
 
 * [**Android Emulator**](https://developer.android.com/studio/run/emulator.html)
@@ -68,11 +68,12 @@ LLVM Users
     * [Internal Code Search link](https://source.corp.google.com/h/googleplex-android/platform/superproject/main/+/main:system/chre/build/clang.mk)
 
 * [**OpenJDK (jdk/build)**](https://android.googlesource.com/toolchain/jdk/build/)
-  * Currently clang-r614150 for Linux
-  * Darwin is pinned to older versions (clang-r487747c and clang-r522817)
+  * Currently clang-r639965 for Linux and Darwin
   * Look for "clang-" in [build-jetbrainsruntime-common.sh](https://android.googlesource.com/toolchain/jdk/build/+/refs/heads/mirror-goog-main-openjdk-source/build-jetbrainsruntime-common.sh)
   * Look for "clang-" in [build-openjdk21-linux.sh](https://android.googlesource.com/toolchain/jdk/build/+/refs/heads/mirror-goog-main-openjdk-source/build-openjdk21-linux.sh)
+  * Look for "clang-" in [build-openjdk21-darwin.sh](https://android.googlesource.com/toolchain/jdk/build/+/refs/heads/mirror-goog-main-openjdk-source/build-openjdk21-darwin.sh)
   * Look for "clang-" in [build-openjdk25-linux.sh](https://android.googlesource.com/toolchain/jdk/build/+/refs/heads/mirror-goog-main-openjdk-source/build-openjdk25-linux.sh)
+  * Look for "clang-" in [build-openjdk25-linux-musl.sh](https://android.googlesource.com/toolchain/jdk/build/+/refs/heads/mirror-goog-main-openjdk-source/build-openjdk25-linux-musl.sh)
 
 * [**Clang Tools**](https://android.googlesource.com/platform/prebuilts/clang-tools/)
   * Currently clang-r639965
@@ -84,7 +85,7 @@ LLVM Users
     * Currently clang-r639965
     * Look for "CLANG_REVISION" in [paths.py](https://source.corp.google.com/h/googleplex-android/platform/superproject/main-rust-toolchain/+/main-rust-toolchain:toolchain/android_rust/src/android_rust/paths.py)
   * Bindgen
-    * Currently clang-r614150
+    * Currently clang-r639965
     * Look for "bindgenClangVersion" in [bindgen.go](https://source.corp.google.com/h/googleplex-android/platform/superproject/main/+/main:build/soong/rust/bindgen.go)
 
 * **Stage 1 compiler**
