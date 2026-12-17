@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # This script expects that its first argument is the path prefix and the
 # remaining ones are file paths. It generates a C source code containing
 # the definition of the array of the 'FileToc' items. FileToc is a struct
