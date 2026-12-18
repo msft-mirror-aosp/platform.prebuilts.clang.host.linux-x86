@@ -736,6 +736,7 @@ dirgroup {
         "clang-r584948b",
         "clang-r596125",
         "clang-r614150",
+        "clang-r639965",
     ],
     visibility: ["//trusty/vendor/google/aosp/scripts"],
 }
