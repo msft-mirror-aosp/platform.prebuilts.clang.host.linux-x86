@@ -733,7 +733,6 @@ dirgroup {
     name: "trusty_dirgroup_prebuilts_clang_host_linux-x86",
     dirs: [
         "clang-r547379",
-        "clang-r584948b",
         "clang-r596125",
         "clang-r614150",
         "clang-r639965",
