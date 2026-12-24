@@ -50,6 +50,9 @@ LLVM Users
 * [**NDK**](https://developer.android.com/ndk)
   * Currently clang-r639965
   * Look for "clang-" in [ndk/toolchains.py](https://source.corp.google.com/h/googleplex-android/platform/superproject/main-ndk/+/main-ndk:ndk/ndk/toolchains.py) in internal code search.
+  * Kokoro Linux Arm64
+    * Currently clang-r639965
+    * Look for "CLANG_VERSION" in [toolchain/ndk-kokoro/build_utils.py](https://googleplex-android.git.corp.google.com/toolchain/ndk-kokoro/+/refs/heads/main/build_utils.py)
 
 * [**Trusty**](https://source.android.com/security/trusty/)
   * Currently clang-r639965
