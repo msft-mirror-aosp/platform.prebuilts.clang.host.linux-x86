@@ -297,17 +297,6 @@ func llvmPrebuiltLibraryShared(ctx android.LoadHookContext) {
 	ctx.AppendProperties(p)
 }
 
-func windowsRuntimeDir(ctx android.LoadHookContext, clangDir, arch string) string {
-	dir := arch + "-w64-windows-gnu"
-	if config.UseClangMingwFlag(ctx.Config()) {
-		dir += "-ucrt"
-		if !android.ExistentPathForSource(ctx, ctx.ModuleDir(), clangDir, "lib", dir).Valid() {
-			ctx.ModuleErrorf("RELEASE_USE_CLANG_MINGW requires Clang prebuilt %s with lib/%s", clangDir, dir)
-		}
-	}
-	return dir
-}
-
 func llvmPrebuiltLibraryStatic(ctx android.LoadHookContext) {
 	clangDir := getClangPrebuiltDir(ctx)
 	libDir := getClangResourceDir(ctx)
@@ -340,8 +329,8 @@ func llvmPrebuiltLibraryStatic(ctx android.LoadHookContext) {
 		setHostProps(&p.Target.Linux_musl_x86, "i686-unknown-linux-musl")
 		setHostProps(&p.Target.Linux_musl_x86_64, "x86_64-unknown-linux-musl")
 		if hasWindowsTarget {
-			setHostProps(&p.Target.Windows_x86, windowsRuntimeDir(ctx, clangDir, "i686"))
-			setHostProps(&p.Target.Windows_x86_64, windowsRuntimeDir(ctx, clangDir, "x86_64"))
+			setHostProps(&p.Target.Windows_x86, "i686-w64-windows-gnu")
+			setHostProps(&p.Target.Windows_x86_64, "x86_64-w64-windows-gnu")
 		}
 		if hasDarwinClangPrebuilt(ctx) {
 			p.Target.Darwin.Srcs = []string{":libc++_static_darwin"}
@@ -377,8 +366,8 @@ func llvmPrebuiltLibraryStatic(ctx android.LoadHookContext) {
 		p.Target.Linux_glibc_arm.Srcs = []string{filepath.Join(clangDir, "lib", "arm-unknown-linux-gnueabihf", name)}
 		p.Target.Linux_glibc_arm64.Srcs = []string{filepath.Join(clangDir, "lib", "aarch64-unknown-linux-gnu", name)}
 		if hasWindowsTarget {
-			p.Target.Windows_x86.Srcs = []string{filepath.Join(clangDir, "lib", windowsRuntimeDir(ctx, clangDir, "i686"), name)}
-			p.Target.Windows_x86_64.Srcs = []string{filepath.Join(clangDir, "lib", windowsRuntimeDir(ctx, clangDir, "x86_64"), name)}
+			p.Target.Windows_x86.Srcs = []string{filepath.Join(clangDir, "lib", "i686-w64-windows-gnu", name)}
+			p.Target.Windows_x86_64.Srcs = []string{filepath.Join(clangDir, "lib", "x86_64-w64-windows-gnu", name)}
 		}
 		if hasDarwinClangPrebuilt(ctx) {
 			p.Target.Darwin.Srcs = []string{":libc++abi_static_darwin"}
@@ -400,7 +389,7 @@ func llvmPrebuiltLibraryStatic(ctx android.LoadHookContext) {
 		p.Target.Linux_musl_x86_64.Srcs = []string{filepath.Join(libDir, "x86_64-unknown-linux-musl/lib", name)}
 		p.Target.Linux_musl_arm64.Srcs = []string{filepath.Join(libDir, "aarch64-unknown-linux-musl/lib", name)}
 		if hasWindowsTarget {
-			p.Target.Windows_x86_64.Srcs = []string{filepath.Join(clangDir, "lib", windowsRuntimeDir(ctx, clangDir, "x86_64"), name)}
+			p.Target.Windows_x86_64.Srcs = []string{filepath.Join(clangDir, "lib", "x86_64-w64-windows-gnu", name)}
 		}
 		if hasDarwinClangPrebuilt(ctx) {
 			p.Target.Darwin.Srcs = []string{":libsimpleperf_readelf_darwin"}
@@ -427,11 +416,11 @@ func llvmPrebuiltLibraryStatic(ctx android.LoadHookContext) {
 		p.Target.Linux_glibc_x86_64.Srcs = []string{filepath.Join(clangDir, "lib", "x86_64-unknown-linux-gnu", name)}
 		p.Target.Linux_glibc_arm.Srcs = []string{filepath.Join(clangDir, "lib", "arm-unknown-linux-gnueabihf", name)}
 		p.Target.Linux_glibc_arm64.Srcs = []string{filepath.Join(clangDir, "lib", "aarch64-unknown-linux-gnu", name)}
-		if moduleName == "libunwind" && hasWindowsTarget && config.UseClangMingwFlag(ctx.Config()) {
+		if moduleName == "libunwind" && hasWindowsTarget && config.UseClangMingw(ctx.Config()) {
 			p.Target.Windows_x86.Enabled = proptools.BoolPtr(true)
-			p.Target.Windows_x86.Srcs = []string{filepath.Join(clangDir, "lib", windowsRuntimeDir(ctx, clangDir, "i686"), name)}
+			p.Target.Windows_x86.Srcs = []string{filepath.Join(clangDir, "lib", "i686-w64-windows-gnu", name)}
 			p.Target.Windows_x86_64.Enabled = proptools.BoolPtr(true)
-			p.Target.Windows_x86_64.Srcs = []string{filepath.Join(clangDir, "lib", windowsRuntimeDir(ctx, clangDir, "x86_64"), name)}
+			p.Target.Windows_x86_64.Srcs = []string{filepath.Join(clangDir, "lib", "x86_64-w64-windows-gnu", name)}
 		}
 	}
 
